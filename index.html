@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate Digital - Modern Marketing Agency</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- AOS Animate on Scroll Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --primary-bg: #0d1117;
+            --secondary-bg: #161b22;
+            --primary-text: #ffffff;
+            --secondary-text: #b6beca;
+            --accent-color: #00bcd4;
+            --light-accent: #26c6da;
+            --border-color: #30363d;
+            --card-hover-shadow: rgba(0, 188, 212, 0.2);
+            --transition-speed: 0.3s;
+        }
+
+        /* Basic Styles & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--primary-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: var(--accent-color);
+            transition: color var(--transition-speed);
+        }
+        a:hover {
+            color: var(--light-accent);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        section {
+            padding: 8rem 0;
+            position: relative;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--primary-text);
+            line-height: 1.2;
+        }
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; }
+        h3 { font-size: 1.5rem; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -10px;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all var(--transition-speed) ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+        }
+        .btn-primary:hover {
+            background-color: transparent;
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary-text);
+            color: var(--primary-text);
+        }
+        .btn-secondary:hover {
+            background-color: var(--primary-text);
+            color: var(--primary-bg);
+        }
+
+        /* Preloader */
+        #preloader {
+            background: var(--primary-bg);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid var(--secondary-bg);
+            border-top-color: var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .header.sticky {
+            background-color: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            padding: 0.5rem 0;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-text);
+        }
+        .nav-list {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        .nav-link {
+            color: var(--primary-text);
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width var(--transition-speed);
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #000000; /* Updated to solid black */
+            position: relative;
+        }
+        
+        /* About Us Section */
+        #about {
+            background-color: var(--secondary-bg);
+        }
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .about-intro {
+            max-width: 800px;
+            margin-bottom: 4rem;
+        }
+        .about-intro p {
+            color: var(--secondary-text);
+        }
+        .mission-values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+        .mv-card {
+            background: var(--primary-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .mv-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .mv-card h3 {
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        .mv-card p {
+            color: var(--secondary-text);
+        }
+
+        /* Services Section */
+        #services {
+            background-color: var(--primary-bg);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background-color: var(--secondary-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px var(--card-hover-shadow);
+        }
+        .service-card .icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3 {
+            margin-bottom: 1rem;
+        }
+        .service-card p {
+            color: var(--secondary-text);
+        }
+
+        /* Portfolio Section */
+        #portfolio {
+            background-color: var(--secondary-bg);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform var(--transition-speed);
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+            text-align: center;
+            padding: 1rem;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-overlay h3 {
+            color: var(--primary-text);
+            margin-bottom: 0.5rem;
+        }
+        .portfolio-overlay p {
+            color: var(--secondary-text);
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--primary-bg);
+        }
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform var(--transition-speed) ease-in-out;
+        }
+        .testimonial-card {
+            min-width: 100%;
+            text-align: center;
+            padding: 2rem;
+        }
+        .testimonial-card blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--secondary-text);
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 1rem;
+        }
+        .slider-nav button {
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            color: var(--primary-text);
+            font-size: 2rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background var(--transition-speed);
+        }
+        .slider-nav button:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Blog Section */
+        #blog {
+            background-color: var(--secondary-bg);
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .blog-post-card {
+            background-color: var(--primary-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: transform var(--transition-speed);
+        }
+        .blog-post-card:hover {
+            transform: translateY(-10px);
+        }
+        .blog-post-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .blog-post-content {
+            padding: 1.5rem;
+        }
+        .blog-post-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-text);
+        }
+        .blog-post-content p {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+        }
+        .blog-post-content a {
+            display: inline-block;
+            margin-top: 1rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--primary-bg);
+            text-align: center;
+        }
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .form-group {
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-text);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-bg);
+            color: var(--primary-text);
+            font-family: inherit;
+        }
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .social-icons a {
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background-color: var(--secondary-bg);
+            transition: all var(--transition-speed);
+        }
+        .social-icons a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            transform: translateY(-5px);
+        }
+        #map {
+            width: 100%;
+            height: 400px;
+            background-color: #212830;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-text);
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-bg);
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer p {
+            color: var(--secondary-text);
+        }
+
+        /* Back-to-Top Button */
+        #back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed), visibility var(--transition-speed);
+            z-index: 99;
+        }
+        #back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Cookie Consent Bar */
+        #cookie-consent-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+        #cookie-consent-bar.hide {
+            display: none;
+        }
+        #cookie-consent-bar p {
+            margin: 0;
+            color: var(--secondary-text);
+        }
+        #cookie-consent-bar button {
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Portfolio Lightbox Modal */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed);
+        }
+        .lightbox-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            text-align: center;
+        }
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            display: block;
+            margin: 0 auto 1rem;
+            border-radius: 10px;
+        }
+        .lightbox-content h3, .lightbox-content p {
+            color: var(--primary-text);
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--primary-text);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 992px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--secondary-bg);
+                padding-top: 5rem;
+                align-items: flex-start;
+                transition: transform var(--transition-speed) ease-in-out;
+                transform: translateX(100%);
+            }
+            .nav-list.active {
+                display: flex;
+                transform: translateX(0);
+            }
+            .nav-list li {
+                width: 100%;
+                padding: 1rem 2rem;
+            }
+            .nav-list li a {
+                display: block;
+            }
+            .hamburger {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container container">
+            <a href="#" class="logo">Elevate Digital</a>
+            <ul class="nav-list" id="nav-list">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1>Crafting Digital Experiences That Elevate Your Brand.</h1>
+                <p>We are a full-service marketing agency dedicated to helping you connect with your audience and achieve your business goals.</p>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about">
+            <div class="container" data-aos="fade-up" data-aos-duration="1000">
+                <div class="about-content">
+                    <div class="about-intro">
+                        <h2 class="section-title">Who We Are</h2>
+                        <p>Elevate Digital is a passionate team of creative marketers, strategists, and analysts. We believe in the power of data-driven creativity to build meaningful connections between brands and their customers. Our mission is to provide innovative solutions that drive growth and deliver measurable results.</p>
+                    </div>
+                    <div class="mission-values-grid">
+                        <div class="mv-card" data-aos="fade-up" data-aos-delay="200">
+                            <h3>Our Mission</h3>
+                            <p>To empower businesses of all sizes with cutting-edge digital marketing strategies that lead to sustainable growth.</p>
+                        </div>
+                        <div class="mv-card" data-aos="fade-up" data-aos-delay="300">
+                            <h3>Our Vision</h3>
+                            <p>To be a trusted partner and a leader in the digital marketing industry, known for our integrity and innovation.</p>
+                        </div>
+                        <div class="mv-card" data-aos="fade-up" data-aos-delay="400">
+                            <h3>Our Values</h3>
+                            <p>Creativity, Integrity, Collaboration, and Results-Oriented Execution are the pillars of our work.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Our Services</h2>
+                <div class="services-grid">
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="100">
+                        <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>SEO & SEM</h3>
+                        <p>Improve your visibility and drive organic traffic with our expert search engine optimization and marketing.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="200">
+                        <div class="icon"><i class="fas fa-share-alt"></i></div>
+                        <h3>Social Media Marketing</h3>
+                        <p>Engage your audience and build brand loyalty through creative and strategic social media campaigns.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="300">
+                        <div class="icon"><i class="fas fa-pencil-ruler"></i></div>
+                        <h3>Content Marketing</h3>
+                        <p>Create compelling, valuable content that attracts and retains a clearly defined audience.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="400">
+                        <div class="icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>Email Marketing</h3>
+                        <p>Nurture leads and build lasting customer relationships with targeted and personalized email campaigns.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="500">
+                        <div class="icon"><i class="fas fa-bullhorn"></i></div>
+                        <h3>Branding & Strategy</h3>
+                        <p>Develop a powerful brand identity and a cohesive strategy to stand out in a crowded market.</p>
+                    </div>
+                    <div class="service-card" data-aos="fade-right" data-aos-delay="600">
+                        <div class="icon"><i class="fas fa-ad"></i></div>
+                        <h3>Paid Advertising</h3>
+                        <p>Maximize your ROI with targeted and efficient paid ad campaigns across all major platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Our Work</h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item" data-aos="zoom-in-up">
+                        <img src="https://placehold.co/600x400/26c6da/0d1117?text=Project+1" alt="Project 1">
+                        <div class="portfolio-overlay" data-project="project-1">
+                            <h3>Project Alpha</h3>
+                            <p>A successful social media campaign for a tech startup.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-aos="zoom-in-up" data-aos-delay="100">
+                        <img src="https://placehold.co/600x400/0d1117/26c6da?text=Project+2" alt="Project 2">
+                        <div class="portfolio-overlay" data-project="project-2">
+                            <h3>Project Beta</h3>
+                            <p>Brand identity and website redesign for a local cafe.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-aos="zoom-in-up" data-aos-delay="200">
+                        <img src="https://placehold.co/600x400/26c6da/0d1117?text=Project+3" alt="Project 3">
+                        <div class="portfolio-overlay" data-project="project-3">
+                            <h3>Project Gamma</h3>
+                            <p>SEO and content strategy for a national e-commerce store.</p>
+                        </div>
+                    </div>
+                    <div class="portfolio-item" data-aos="zoom-in-up" data-aos-delay="300">
+                        <img src="https://placehold.co/600x400/0d1117/26c6da?text=Project+4" alt="Project 4">
+                        <div class="portfolio-overlay" data-project="project-4">
+                            <h3>Project Delta</h3>
+                            <p>Paid advertising campaign that generated a 5x ROI.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">What Our Clients Say</h2>
+                <div class="testimonial-slider" data-aos="fade-up">
+                    <div class="testimonial-wrapper">
+                        <div class="testimonial-card">
+                            <blockquote>"Elevate Digital transformed our online presence. Their team is incredibly knowledgeable and truly passionate about what they do. Highly recommend!"</blockquote>
+                            <p class="author">- Jane Doe, CEO of TechCorp</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <blockquote>"We saw a significant increase in our social media engagement and sales after working with Elevate Digital. They are professional, responsive, and a pleasure to work with."</blockquote>
+                            <p class="author">- John Smith, Founder of Cafe Bliss</p>
+                        </div>
+                        <div class="testimonial-card">
+                            <blockquote>"Their branding and strategy work completely revitalized our company. We couldn't be happier with the results."</blockquote>
+                            <p class="author">- Sarah Lee, Marketing Director at Global Inc.</p>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <button class="prev-btn" aria-label="Previous Testimonial"><i class="fas fa-chevron-left"></i></button>
+                        <button class="next-btn" aria-label="Next Testimonial"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Section -->
+        <section id="blog">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Latest Insights</h2>
+                <div class="blog-grid">
+                    <div class="blog-post-card" data-aos="fade-up">
+                        <img src="https://placehold.co/400x200/0d1117/26c6da?text=Blog+Post+1" alt="Blog Post 1">
+                        <div class="blog-post-content">
+                            <h3>The Future of SEO: AI and Beyond</h3>
+                            <p>Explore how artificial intelligence is shaping search engine optimization and what to expect next.</p>
+                            <a href="#">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="blog-post-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://placehold.co/400x200/26c6da/0d1117?text=Blog+Post+2" alt="Blog Post 2">
+                        <div class="blog-post-content">
+                            <h3>5 Strategies for an Effective Social Media Campaign</h3>
+                            <p>Learn the top five tactics to boost your brand's presence and engagement on social media platforms.</p>
+                            <a href="#">Read More &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="blog-post-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://placehold.co/400x200/0d1117/26c6da?text=Blog+Post+3" alt="Blog Post 3">
+                        <div class="blog-post-content">
+                            <h3>Content Marketing in 2024: Trends to Watch</h3>
+                            <p>Stay ahead of the curve with our expert analysis of the latest content marketing trends and techniques.</p>
+                            <a href="#">Read More &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title" data-aos="fade-up">Contact Us</h2>
+                <div class="contact-content">
+                    <p data-aos="fade-up">Ready to elevate your brand? Fill out the form below or connect with us on social media.</p>
+                    <div class="contact-form" data-aos="fade-up">
+                        <form action="#" id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                    </div>
+                    <div id="map">
+                        <p>A placeholder for an embedded Google Map.</p>
+                    </div>
+                    <div class="social-icons" data-aos="fade-up">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Elevate Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back-to-Top Button -->
+    <button id="back-to-top" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></button>
+
+    <!-- Cookie Consent Bar -->
+    <div id="cookie-consent-bar">
+        <p>This website uses cookies to ensure you get the best experience. By continuing to use our site, you agree to our use of cookies.</p>
+        <button id="accept-cookies">Accept</button>
+    </div>
+
+    <!-- Portfolio Lightbox -->
+    <div class="lightbox-overlay" id="lightbox">
+        <span class="close-lightbox">&times;</span>
+        <div class="lightbox-content">
+            <img id="lightbox-image" src="" alt="Project Image">
+            <h3 id="lightbox-title"></h3>
+            <p id="lightbox-description"></p>
+        </div>
+    </div>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
+    <script>
+        // Initialize AOS
+        window.addEventListener('load', () => {
+            AOS.init({
+                duration: 1000,
+                once: true,
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            const header = document.querySelector('.header');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const hamburger = document.getElementById('hamburger');
+            const navList = document.getElementById('nav-list');
+            const backToTopBtn = document.getElementById('back-to-top');
+            const cookieBar = document.getElementById('cookie-consent-bar');
+            const acceptCookiesBtn = document.getElementById('accept-cookies');
+            const portfolioItems = document.querySelectorAll('.portfolio-item');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDescription = document.getElementById('lightbox-description');
+            const closeLightboxBtn = document.querySelector('.close-lightbox');
+
+            // --- Preloader ---
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.classList.add('hidden');
+                }, 500); // 500ms delay to ensure all assets are loaded
+            }
+
+            // --- Sticky Header on Scroll ---
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            });
+
+            // --- Smooth Scroll for Navigation Links ---
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        const headerHeight = header.offsetHeight;
+                        const targetPosition = targetSection.offsetTop - headerHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        // Close mobile nav after clicking a link
+                        if (navList.classList.contains('active')) {
+                            navList.classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            // --- Mobile Navigation Toggle ---
+            hamburger.addEventListener('click', () => {
+                navList.classList.toggle('active');
+            });
+
+            // --- Back-to-Top Button ---
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add('show');
+                } else {
+                    backToTopBtn.classList.remove('show');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // --- Testimonial Slider ---
+            const testimonialWrapper = document.querySelector('.testimonial-wrapper');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            const testimonials = document.querySelectorAll('.testimonial-card');
+            let currentIndex = 0;
+
+            function updateSlider() {
+                const offset = -currentIndex * testimonials[0].offsetWidth;
+                testimonialWrapper.style.transform = `translateX(${offset}px)`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % testimonials.length;
+                updateSlider();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+                updateSlider();
+            });
+
+            // Auto-scroll the slider
+            setInterval(() => {
+                nextBtn.click();
+            }, 5000);
+
+            // --- Portfolio Lightbox ---
+            portfolioItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const img = item.querySelector('img');
+                    const title = item.querySelector('.portfolio-overlay h3').textContent;
+                    const description = item.querySelector('.portfolio-overlay p').textContent;
+
+                    lightboxImage.src = img.src;
+                    lightboxTitle.textContent = title;
+                    lightboxDescription.textContent = description;
+
+                    lightbox.classList.add('active');
+                });
+            });
+            closeLightboxBtn.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+            });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('active');
+                }
+            });
+
+            // --- Cookie Consent ---
+            if (!localStorage.getItem('cookieConsent')) {
+                cookieBar.classList.remove('hide');
+            } else {
+                cookieBar.classList.add('hide');
+            }
+
+            acceptCookiesBtn.addEventListener('click', () => {
+                localStorage.setItem('cookieConsent', 'true');
+                cookieBar.classList.add('hide');
+            });
+
+            // --- Basic Form Validation ---
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+
+                if (name && email && message) {
+                    alert('Thank you for your message! We will get back to you shortly.');
+                    contactForm.reset();
+                } else {
+                    alert('Please fill out all the fields.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
